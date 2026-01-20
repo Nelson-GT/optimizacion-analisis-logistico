@@ -6,12 +6,28 @@ class Hungaro_Asignacion:
         self.asignacion_optima = []
         self.costo_total = 0
 
+    def verificar_tamaño_matriz(self):
+        filas = len(self.matriz)
+        columnas = len(self.matriz[0]) if filas > 0 else 0
+        diferencia = filas - columnas
+        if diferencia > 0:
+            # Añadir columnas vacías para hacer la matriz cuadrada
+            for i in range(diferencia):
+                for fila in self.matriz:
+                    fila.append(0)
+        elif diferencia < 0:
+            # Añadir filas vacías para hacer la matriz cuadrada
+            for i in range(-diferencia):
+                self.matriz.append([0] * columnas)
+
     def aplicar_metodo_hungaro(self):
+        # Asegurarse de que la matriz es cuadrada (N x N)
+        self.verificar_tamaño_matriz()
         # Crear instancia del algoritmo de asignación óptima de Munkres
         m = Munkres()
         # Aplicar el algoritmo de asignación óptima en la matriz de costos
         asignacion = m.compute(self.matriz)
-        # Obtener las asignaciones óptimas yQ los costos totales
+        # Obtener las asignaciones óptimas y los costos totales
         asignacion_optima = []
         costo_total = 0
         for row, col in asignacion:
