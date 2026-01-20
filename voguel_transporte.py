@@ -1,4 +1,4 @@
-class Transporte:
+class Vogel_Transporte:
     def __init__(self, matriz, origen, destino):
         self.matriz = matriz
         self.origen = origen
