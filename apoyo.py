@@ -33,19 +33,29 @@ class Matriz:
                 self.matriz[i][j] = costo
         print("\n----------------------------------------------------")
         if sum(self.origen) - sum(self.destino) < 0:
-            print("La matriz está desbalanceada (origen < destino)")
+            print("Vogel: La matriz está desbalanceada (origen < destino)")
             fila_aux = [0.0 for k in range(len(self.matriz[0]))]
             self.matriz.append(fila_aux)
             dif = abs(sum(self.origen) - sum(self.destino))
             self.origen.append(dif)
         elif sum(self.origen) - sum(self.destino) > 0:
-            print("La matriz está desbalanceada (origen > destino)")
+            print("Vogel: La matriz está desbalanceada (origen > destino)")
             for fila in self.matriz:
                 fila.append(0.0)
             dif = abs(sum(self.origen) - sum(self.destino))
             self.destino.append(dif)
         else:
-            print("La matriz está balanceada")
+            print("Vogel: La matriz está balanceada")
+        print("----------------------------------------------------")
+        filas = len(self.matriz)
+        columnas = len(self.matriz[0]) if filas > 0 else 0
+        diferencia = filas - columnas
+        if diferencia > 0:
+            print("Hungaro: La matriz está desbalanceada (filas > columnas)")
+        elif diferencia < 0:
+            print("Hungaro: La matriz está desbalanceada (filas < columnas)")
+        else:
+            print("Hungaro: La matriz está balanceada")
         print("----------------------------------------------------\n")
     
     def mostrar_matriz(self):

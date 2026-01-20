@@ -88,7 +88,7 @@ class Vogel_Transporte:
                         fila_elegida = i
                         
             cantidad = min(oferta[fila_elegida], demanda[col_elegida])
-            asignaciones.append(((fila_elegida, col_elegida), cantidad))
+            asignaciones.append(((fila_elegida + 1, col_elegida + 1), cantidad))
             costo_total += cantidad * self.matriz[fila_elegida][col_elegida]
             
             oferta[fila_elegida] -= cantidad
