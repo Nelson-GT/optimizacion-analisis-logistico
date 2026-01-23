@@ -33,6 +33,21 @@
         "oferta": [500, 700],
         "demanda": [400, 400, 400]
       }
+    },
+    {
+      "periodo": "Mes 3",
+      "tipo_problema": "transporte",
+      "datos": {
+        "origenes": ["Planta A", "Planta B", "Planta C"],
+        "destinos": ["Centro 1", "Centro 2", "Centro 3"],
+        "matriz_costos": [
+          [18, 15, 20], 
+          [30, 25, 40],
+          [18, 22, 21]
+        ],
+        "oferta": [1, 1, 1],
+        "demanda": [1, 1, 1]
+      }
     }
   ]
 }

@@ -39,7 +39,7 @@ class Main:
                 
                 for i, escenario in enumerate(escenarios):
                     nombre_escenario = escenario.get("periodo", f"Escenario {i+1}")
-                    print(f"\n>>> Procesando: {nombre_escenario} ...")
+                    print(f"\n>>> Procesando: {nombre_escenario} ....")
                     
                     # Instanciar nueva matriz para cada escenario
                     matriz_obj = Matriz()
