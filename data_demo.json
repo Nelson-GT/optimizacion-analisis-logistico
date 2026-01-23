@@ -1,0 +1,38 @@
+{
+  "proyecto": "SAOAL - Análisis Logístico 2026",
+  "configuracion": {
+    "moneda": "USD",
+    "algoritmo_transporte": "Vogel",
+    "algoritmo_asignacion": "Hungaro"
+  },
+  "escenarios": [
+    {
+      "periodo": "Mes 1",
+      "tipo_problema": "transporte",
+      "datos": {
+        "origenes": ["Planta A", "Planta B"],
+        "destinos": ["Centro 1", "Centro 2", "Centro 3"],
+        "matriz_costos": [
+          [10, 15, 20],
+          [12, 18, 14]
+        ],
+        "oferta": [500, 700],
+        "demanda": [400, 400, 400]
+      }
+    },
+    {
+      "periodo": "Mes 2",
+      "tipo_problema": "transporte",
+      "datos": {
+        "origenes": ["Planta A", "Planta B"],
+        "destinos": ["Centro 1", "Centro 2", "Centro 3"],
+        "matriz_costos": [
+          [11, 14, 22], 
+          [13, 17, 15]
+        ],
+        "oferta": [500, 700],
+        "demanda": [400, 400, 400]
+      }
+    }
+  ]
+}

@@ -7,14 +7,10 @@ class AnalistaLogistico:
         self.model = genai.GenerativeModel('gemini-2.5-flash')
 
     def generar_conclusion(self, detalles_vogel, detalles_hungaro, costo_vogel, costo_hungaro):
-        """
-        Recibe los diccionarios o datos crudos de tus algoritmos 
-        y genera el prompt para la IA.
-        """
-        
         prompt = f"""
         ACTÚA COMO: Consultor Senior en Investigación de Operaciones y Logística.
         CONTEXTO: Se han ejecutado dos modelos de optimización (Transporte y Asignación) para resolver problemas de distribución y eficiencia operativa.
+        No añadas a los informes datos en la cabezera, como de, para, fecha, asunto. Empieza directamente con la introducción y luego el contenido.
 
         --- ESCENARIO 1: MODELO DE TRANSPORTE (MÉTODO VOGEL) ---
         OBJETIVO: Minimizar costos de distribución con múltiples ofertas y demandas.
@@ -44,3 +40,44 @@ class AnalistaLogistico:
             return response.text
         except Exception as e:
             return f"Error al conectar con la IA: {e}"
+
+    def generar_analisis_temporal(self, historial_datos):
+        contexto_temporal = ""
+        for dato in historial_datos:
+            contexto_temporal += f"""
+            --- PERIODO: {dato['periodo']} ---
+            > Costo Transporte (Vogel): {dato['costo_vogel']}
+            > Costo Asignación (Húngaro): {dato['costo_hungaro']}
+            > Rutas Clave:
+            {dato['detalles_vogel']}
+            """
+
+        prompt = f"""
+        ACTÚA COMO: Director de Planificación Estratégica y Finanzas.
+        OBJETIVO: Realizar un análisis longitudinal (temporal) de la evolución operativa del proyecto.
+        No añadas a los informes datos en la cabezera, como de, para, fecha, asunto. Empieza directamente con la introducción y luego el contenido
+
+        HISTORIAL DE PERIODOS:
+        {contexto_temporal}
+
+        SOLICITUD:
+        Genera un "Reporte de Evolución y Tendencias" (formato Markdown) que responda:
+
+        1. ANÁLISIS DE TENDENCIA DE COSTOS:
+            - ¿Cuál es la tendencia global de los costos logísticos (Vogel)? (Creciente, decreciente, estable).
+            - Compara la variación porcentual aproximada entre el primer y el último periodo.
+
+        2. PATRONES DE FLUJO Y CAMBIOS:
+            - ¿Se observan cambios drásticos en las rutas de distribución mes a mes?
+            - ¿Algún origen o destino se ha vuelto crítico de repente en los últimos periodos?
+
+        3. CONCLUSIÓN EJECUTIVA:
+            - ¿La operación se está volviendo más eficiente o más costosa con el tiempo?
+            - Recomendación estratégica basada en la tendencia observada.
+        """
+
+        try:
+            response = self.model.generate_content(prompt)
+            return response.text
+        except Exception as e:
+            return f"Error al generar análisis temporal: {e}"
